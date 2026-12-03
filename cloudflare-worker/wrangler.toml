@@ -1,7 +1,31 @@
 name = "nicholas-kadunce-ai"
 main = "worker.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2026-11-01"
 
 # The ANTHROPIC_API_KEY is set as a secret via:
 #   npx wrangler secret put ANTHROPIC_API_KEY
 # Never put the actual key in this file.
+
+# Web addresses allowed to use the assistant, separated by commas.
+# If the site moves to a new address, add it here and run `npx wrangler deploy` again.
+[vars]
+ALLOWED_ORIGINS = "https://nicholaskadunce.com,https://www.nicholaskadunce.com,https://nicholaskadunce.github.io"
+
+# Per-visitor rate limits (keyed by IP address). Cloudflare only allows periods of 10 or 60 seconds.
+# Burst: at most 3 questions in any 10 seconds.
+[[ratelimits]]
+name = "RATE_LIMIT_BURST"
+namespace_id = "4101"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 10
+
+# Sustained: at most 10 questions in any 60 seconds.
+[[ratelimits]]
+name = "RATE_LIMIT_MINUTE"
+namespace_id = "4102"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

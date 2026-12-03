@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Source for the link-preview images in public/og/. Render with: node tools/og-images/render.js -->
+<html lang="en"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:#141612;color:#ECEAE2;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+/* depth: petrol glow from the upper right, a fine engineering grid that fades out */
+.bg{position:absolute;inset:0;background:
+  radial-gradient(900px 620px at 92% -10%,rgba(51,84,78,.85),rgba(51,84,78,0) 70%),
+  radial-gradient(700px 500px at -10% 120%,rgba(181,134,47,.16),rgba(181,134,47,0) 65%),
+  linear-gradient(180deg,#171814,#121410)}
+.grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(236,234,226,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(236,234,226,.045) 1px,transparent 1px);
+  background-size:40px 40px;-webkit-mask-image:radial-gradient(900px 600px at 80% 20%,#000 20%,transparent 75%)}
+.frame{position:absolute;inset:28px;border:1px solid rgba(236,234,226,.10);border-radius:6px}
+.bar{position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,#D9A441,#B5862F)}
+.wrap{position:absolute;left:84px;right:84px;top:72px;bottom:64px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:18px}
+.top img{width:52px;height:52px;filter:brightness(1.9) saturate(.85)}
+.eyebrow{font:600 15px/1 Inter;letter-spacing:.2em;text-transform:uppercase;color:#9DBBB1}
+.eyebrow b{color:#D9A441;font-weight:600}
+h1{margin-top:auto;font:700 70px/1.02 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em;color:#F4F2EA;max-width:880px;text-wrap:balance}
+h1 em{font-style:normal;color:#D9A441}
+.sub{margin-top:22px;font:italic 400 27px/1.35 Lora,serif;color:#C4C2B8;max-width:860px}
+.stats{margin-top:auto;padding-top:26px;border-top:1px solid rgba(236,234,226,.14);display:flex;gap:46px;align-items:flex-end}
+.stat b{display:block;font:500 30px/1 "JetBrains Mono",monospace;color:#F4F2EA;letter-spacing:-.01em}
+.stat span{display:block;margin-top:9px;font:500 15px/1 Inter;color:#929086}
+.byline{font:500 16px/1 Inter;color:#929086}
+.domain{margin-left:auto;font:500 17px/1 "JetBrains Mono",monospace;color:#9DBBB1}
+/* article variant: magazine cover on the right */
+.cover{position:absolute;right:84px;top:72px;width:330px;height:418px;border-radius:4px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(236,234,226,.12);transform:rotate(2.5deg)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+body.home h1{max-width:1030px;font-size:74px}
+body.article h1,body.article .sub{max-width:620px}
+body.article h1{font-size:64px}
+/* resume variant: a paper sheet hint */
+.sheet{position:absolute;right:96px;top:84px;width:300px;height:388px;background:#FDFCFA;border-radius:3px;transform:rotate(3deg);
+  box-shadow:0 30px 60px rgba(0,0,0,.55);padding:30px 28px;color:#24251F}
+.sheet .n{font:700 22px/1 "Schibsted Grotesk";color:#141513}
+.sheet .r{margin-top:8px;font:600 10px/1 Inter;color:#2E4A45;letter-spacing:.04em}
+.sheet hr{border:0;height:1px;background:#141513;margin:14px 0 12px}
+.sheet .l{height:6px;border-radius:3px;background:#E4E1D9;margin:8px 0}
+.sheet .h{width:70px;height:7px;background:#2E4A45;margin:18px 0 10px}
+body.resume h1,body.resume .sub{max-width:640px}
+</style></head>
+<body>
+<div class="bg"></div><div class="grid"></div><div class="frame"></div><div class="bar"></div>
+<div id="extra"></div>
+<div class="wrap">
+  <div class="top"><img src="../../public/nk-logo.png" alt=""><div class="eyebrow" id="eyebrow"></div></div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
+</div>
+<script>
+const V={
+ home:{eyebrow:'Nicholas Kadunce <b>·</b> Plant Manager, Jennmar',
+  h1:'I run a <em>$90M+</em> manufacturing profit center.',
+  sub:'The operating system my team built at Reedsville now runs in all six plants of the division.',
+  stats:[['~100','people'],['6','plants on our system'],['$900K','2026 capital plan']]},
+ resume:{eyebrow:'Resume <b>·</b> Nicholas Kadunce',
+  h1:'Plant Manager. <em>$90M+</em> P&amp;L.',
+  sub:'Safety, quality, delivery, cost and capital for a Jennmar plant in Reedsville, West Virginia.',
+  stats:[['~100','people'],['7','direct reports'],['$900K','2026 capital plan']],
+  extra:'<div class="sheet"><div class="n">Nicholas Kadunce</div><div class="r">PLANT MANAGER · JENNMAR</div><hr>'+
+   '<div class="l"></div><div class="l" style="width:92%"></div><div class="l" style="width:80%"></div><div class="h"></div>'+
+   '<div class="l"></div><div class="l" style="width:88%"></div><div class="l" style="width:95%"></div><div class="l" style="width:70%"></div><div class="h"></div>'+
+   '<div class="l" style="width:90%"></div><div class="l"></div><div class="l" style="width:76%"></div><div class="l" style="width:84%"></div></div>'},
+ article:{eyebrow:'In print <b>·</b> Metals &amp; Mining Review',
+  h1:'Building Operations that Deliver <em>Results</em>',
+  sub:'“Capacity can be purchased, but performance has to be built.”',
+  stats:[],byline:'By Nicholas Kadunce · October 2026',
+  extra:'<div class="cover"><img src="../../public/mmr-cover.jpg" alt=""></div>'}
+};
+const k=new URLSearchParams(location.search).get('v')||'home',v=V[k];
+document.body.className=k;
+eyebrow.innerHTML=v.eyebrow;h1.innerHTML=v.h1;sub.textContent=v.sub;
+stats.innerHTML=v.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')+(v.byline?`<div class="byline">${v.byline}</div>`:'')+'<div class="domain">nicholaskadunce.com</div>';
+if(v.extra)extra.innerHTML=v.extra;
+</script></body></html>

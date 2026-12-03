@@ -11,6 +11,8 @@ Personal website and resume for Nicholas Kadunce, Plant Manager.
   - `Nicholas_Kadunce_Resume.pdf`: the resume, printed from `resume.html` with Playwright (Chromium, Letter, no margins)
   - `dashboard.html`: the Daily Operations Review demo (representative data) linked from the site
   - `nk-logo.png`, `favicon.png`, `mmr-cover.jpg`: assets
+  - `og/`: 1200×630 link-preview images (home, resume, article) used by the Open Graph and Twitter tags in each page's `<head>`
+- `tools/og-images/`: source for the preview images. To change one, edit the text in `card.html`, then run `node tools/og-images/render.js` from the repo root (needs Playwright)
 - `cloudflare-worker/`: serverless backend for the "Ask about Nicholas" assistant (Claude Sonnet)
 
 ## AI assistant
